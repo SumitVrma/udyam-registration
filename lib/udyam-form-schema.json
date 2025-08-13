@@ -1,0 +1,179 @@
+{
+  "formTitle": "Udyam Registration",
+  "totalSteps": 2,
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Aadhaar Verification",
+      "description": "Verify your identity using Aadhaar number and mobile OTP",
+      "fields": [
+        {
+          "name": "aadhaar_number",
+          "type": "text",
+          "label": "Aadhaar Number",
+          "placeholder": "Enter 12-digit Aadhaar Number",
+          "validation": {
+            "required": true,
+            "pattern": "^[0-9]{12}$",
+            "minLength": 12,
+            "maxLength": 12,
+            "errorMessage": "Please enter a valid 12-digit Aadhaar number"
+          }
+        },
+        {
+          "name": "mobile_number",
+          "type": "tel",
+          "label": "Mobile Number",
+          "placeholder": "Enter Mobile Number linked with Aadhaar",
+          "validation": {
+            "required": true,
+            "pattern": "^[6-9][0-9]{9}$",
+            "minLength": 10,
+            "maxLength": 10,
+            "errorMessage": "Please enter a valid 10-digit mobile number"
+          }
+        },
+        {
+          "name": "otp",
+          "type": "text",
+          "label": "OTP",
+          "placeholder": "Enter 6-digit OTP",
+          "validation": {
+            "required": true,
+            "pattern": "^[0-9]{6}$",
+            "minLength": 6,
+            "maxLength": 6,
+            "errorMessage": "Please enter a valid 6-digit OTP"
+          }
+        }
+      ],
+      "buttons": [
+        {
+          "name": "send_otp",
+          "type": "button",
+          "label": "Send OTP",
+          "action": "send_aadhaar_otp",
+          "variant": "outline"
+        },
+        {
+          "name": "verify_otp",
+          "type": "submit",
+          "label": "Verify & Continue",
+          "action": "verify_aadhaar_otp",
+          "variant": "default"
+        }
+      ]
+    },
+    {
+      "stepNumber": 2,
+      "title": "PAN Verification",
+      "description": "Verify your PAN details for business registration",
+      "fields": [
+        {
+          "name": "pan_number",
+          "type": "text",
+          "label": "PAN Number",
+          "placeholder": "Enter PAN Number (e.g., ABCDE1234F)",
+          "validation": {
+            "required": true,
+            "pattern": "^[A-Z]{5}[0-9]{4}[A-Z]{1}$",
+            "minLength": 10,
+            "maxLength": 10,
+            "errorMessage": "Please enter a valid PAN number (e.g., ABCDE1234F)"
+          }
+        },
+        {
+          "name": "name_as_per_pan",
+          "type": "text",
+          "label": "Name as per PAN",
+          "placeholder": "Enter name exactly as mentioned in PAN card",
+          "validation": {
+            "required": true,
+            "pattern": "^[A-Za-z\\s]{2,100}$",
+            "minLength": 2,
+            "maxLength": 100,
+            "errorMessage": "Please enter a valid name (only alphabets and spaces)"
+          }
+        },
+        {
+          "name": "date_of_birth",
+          "type": "date",
+          "label": "Date of Birth",
+          "placeholder": "Select your date of birth",
+          "validation": {
+            "required": true,
+            "errorMessage": "Please select your date of birth"
+          }
+        }
+      ],
+      "buttons": [
+        {
+          "name": "back",
+          "type": "button",
+          "label": "Back",
+          "action": "go_to_step_1",
+          "variant": "outline"
+        },
+        {
+          "name": "verify_pan",
+          "type": "submit",
+          "label": "Verify PAN",
+          "action": "verify_pan_details",
+          "variant": "default"
+        }
+      ]
+    }
+  ],
+  "validationRules": {
+    "aadhaar": {
+      "pattern": "^[0-9]{12}$",
+      "length": 12,
+      "type": "numeric",
+      "description": "12-digit Aadhaar number"
+    },
+    "pan": {
+      "pattern": "^[A-Z]{5}[0-9]{4}[A-Z]{1}$",
+      "length": 10,
+      "type": "alphanumeric",
+      "description": "PAN format: 5 letters + 4 digits + 1 letter"
+    },
+    "mobile": {
+      "pattern": "^[6-9][0-9]{9}$",
+      "length": 10,
+      "type": "numeric",
+      "description": "10-digit Indian mobile number starting with 6-9"
+    },
+    "otp": {
+      "pattern": "^[0-9]{6}$",
+      "length": 6,
+      "type": "numeric",
+      "description": "6-digit OTP"
+    },
+    "name": {
+      "pattern": "^[A-Za-z\\s]{2,100}$",
+      "minLength": 2,
+      "maxLength": 100,
+      "type": "text",
+      "description": "Name with only alphabets and spaces"
+    }
+  },
+  "uiComponents": {
+    "progressIndicator": true,
+    "stepNavigation": true,
+    "formValidation": "real_time",
+    "responsiveDesign": true,
+    "theme": "government",
+    "colors": {
+      "primary": "#1e40af",
+      "secondary": "#64748b",
+      "success": "#16a34a",
+      "error": "#dc2626",
+      "warning": "#d97706"
+    }
+  },
+  "apiEndpoints": {
+    "send_aadhaar_otp": "/api/send-aadhaar-otp",
+    "verify_aadhaar_otp": "/api/verify-aadhaar-otp",
+    "verify_pan_details": "/api/verify-pan-details"
+  }
+}
